@@ -45,8 +45,8 @@
   <rect x="42" y="158" width="7" height="7" fill="#4f9a9e"/><text x="56" y="165" class="mono lang">KOTLIN</text>
   <text x="42" y="183" class="mono meta">★ 0  ·  updated today</text>
   <g transform="translate(342 138)">
-    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#4f9a9e" stroke-dasharray="122.5 150.8" transform="rotate(-90)"/>
-    <text y="3.5" class="mono pct">81%</text><text y="48" class="mono cap">LANG SHARE</text>
+    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#4f9a9e" stroke-dasharray="123.5 150.8" transform="rotate(-90)"/>
+    <text y="3.5" class="mono pct">82%</text><text y="48" class="mono cap">LANG SHARE</text>
   </g>
   <path class="plate" d="M410,62 H762 L776,76 V198 H410 Z"/>
   <rect x="410" y="62" width="3" height="136" fill="#8f8f8f"/>
@@ -54,7 +54,7 @@
   <text x="428" y="114" class="disp ttl">manieshKumar0<tspan class="cur" fill="#8fc9cb"> _</tspan></text>
   <text x="428" y="134" class="mono dsc">No description provided.</text>
   <rect x="428" y="152" width="7" height="7" fill="#8f8f8f"/><text x="442" y="159" class="mono lang">PYTHON</text>
-  <text x="428" y="183" class="mono meta">★ 0  ·  updated today</text>
+  <text x="428" y="183" class="mono meta">★ 0  ·  updated 1d ago</text>
   <g transform="translate(728 138)">
     <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#8f8f8f" stroke-dasharray="150.8 150.8" transform="rotate(-90)"/>
     <text y="3.5" class="mono pct">100%</text><text y="48" class="mono cap">LANG SHARE</text>
