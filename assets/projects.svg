@@ -28,7 +28,7 @@
       .dsc,.meta,.cap,.lang{fill:#57606a}
       .no{fill:#1f6f73}
       .track,.tick{stroke:#6e7781}
-      .plate{fill:#000000;fill-opacity:.03;stroke:#6e7781}
+      .plate,.card,.tile{fill:#000000;fill-opacity:.03;stroke:#6e7781}
       .wave{stroke:#1f6f73}
     }
   </style>
