@@ -254,7 +254,7 @@ GALAXY = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" vie
 
   <path d="M1,1 H781 L799,19 V319 H19 L1,301 Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
 
-  <text x="36" y="50" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">01 / REPO GALAXY</text>
+__LABEL__
   <text x="36" y="86" class="disp" font-size="24" font-weight="700" fill="#FFFFFF">@__LOGIN__</text>
   <text x="36" y="110" class="mono" font-size="10.5" fill="#D9D9D9">__SUMMARY__</text>
   <rect x="36" y="124" width="26" height="2" fill="#3C6E71"/>
@@ -324,14 +324,14 @@ PROJECTS = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="__H__"
     @keyframes b{50%{opacity:0}}
   </style>
   <path d="M1,1 H781 L799,19 V__HB__ H19 L1,__HC__ Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
-  <text x="36" y="34" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">02 / CONSTELLATIONS</text>
-  <text x="764" y="34" class="mono" font-size="9" letter-spacing="2" text-anchor="end" fill="#D9D9D9" fill-opacity=".7">__COUNT__</text>
-  <line x1="24" y1="46" x2="776" y2="46" stroke="#D9D9D9" stroke-opacity=".25"/>
+__HEADER__
+  <g transform="translate(0 __SHIFT__)">
 __PLATES__
+  </g>
 </svg>
 """
 
-LANGUAGES = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img" aria-label="__ALT__">
+LANGUAGES = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="__H__" viewBox="0 0 800 __H__" role="img" aria-label="__ALT__">
   <defs>
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -348,10 +348,9 @@ LANGUAGES = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" 
     .cur{animation:b 1.1s steps(1) infinite}
     @keyframes b{50%{opacity:0}}
   </style>
-  <path d="M1,1 H781 L799,19 V249 H19 L1,231 Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
-  <text x="36" y="34" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">03 / SPECTRUM</text>
-  <text x="764" y="34" class="mono" font-size="9" letter-spacing="1" text-anchor="end" fill="#D9D9D9" fill-opacity=".7">&gt; stack.scan<tspan class="cur">_</tspan></text>
-  <line x1="24" y1="46" x2="776" y2="46" stroke="#D9D9D9" stroke-opacity=".25"/>
+  <path d="M1,1 H781 L799,19 V__HB__ H19 L1,__HC__ Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
+__HEADER__
+  <g transform="translate(0 __SHIFT__)">
   <g clip-path="url(#band)">
 __BAND__
     <g stroke="#353535" stroke-width="2">__SEPS__</g>
@@ -369,6 +368,7 @@ __BAND__
   <g>
 __LEGEND__
   </g>
+  </g>
 </svg>
 """
 
@@ -379,10 +379,10 @@ STACK = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="__H__" vi
     .tile{fill:#FFFFFF;fill-opacity:.07;stroke:#D9D9D9;stroke-opacity:.2}
   </style>
   <path d="M1,1 H781 L799,19 V__HB__ H19 L1,__HC__ Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
-  <text x="36" y="34" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">04 / ARSENAL</text>
-  <text x="764" y="34" class="mono" font-size="9" letter-spacing="2" text-anchor="end" fill="#D9D9D9" fill-opacity=".7">__COUNT__</text>
-  <line x1="24" y1="46" x2="776" y2="46" stroke="#D9D9D9" stroke-opacity=".25"/>
+__HEADER__
+  <g transform="translate(0 __SHIFT__)">
 __GROUPS__
+  </g>
 </svg>
 """
 
@@ -401,9 +401,9 @@ TRANSMISSION = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="12
   <circle class="wave w2" cx="96" cy="60" r="8"/>
   <circle class="wave w3" cx="96" cy="60" r="8"/>
   <circle cx="96" cy="60" r="5" fill="#FFFFFF"/>
-  <text x="170" y="40" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">05 / SIGNAL</text>
-  <text x="170" y="70" class="disp" font-size="24" font-weight="700" fill="#FFFFFF">Open a channel</text>
-  <text x="170" y="92" class="mono" font-size="10" fill="#D9D9D9" fill-opacity=".75">github.com/__LOGIN__</text>
+__LABEL__
+  <text x="170" y="__TY__" class="disp" font-size="24" font-weight="700" fill="#FFFFFF">Open a channel</text>
+  <text x="170" y="__UY__" class="mono" font-size="10" fill="#D9D9D9" fill-opacity=".75">github.com/__LOGIN__</text>
   <path d="M540,36 H750 L764,50 V84 H554 L540,70 Z" fill="#3C6E71" stroke="#8fc9cb" stroke-opacity=".7"/>
   <text x="562" y="56" class="mono" font-size="8" letter-spacing="2" fill="#FFFFFF" fill-opacity=".8">GITHUB</text>
   <text x="562" y="75" class="disp" font-size="__HFS__" font-weight="700" fill="#FFFFFF">@__LOGIN__</text>
@@ -429,6 +429,24 @@ LIGHT = """    @media (prefers-color-scheme: light){
       .wave{stroke:#1f6f73}
     }
   """
+
+
+SHOW_LABELS = True   # set from "section_labels" in profile.config.json
+HEADER_CUT = 30      # pixels reclaimed when the header band is removed
+
+
+def hdr(title, right=""):
+    """Numbered section header + divider line (empty when labels are switched off)."""
+    if not SHOW_LABELS:
+        return ""
+    r = (f'  <text x="764" y="34" class="mono" font-size="9" letter-spacing="2" text-anchor="end" '
+         f'fill="#D9D9D9" fill-opacity=".7">{right}</text>\n') if right else ""
+    return (f'  <text x="36" y="34" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">{title}</text>\n'
+            f'{r}  <line x1="24" y1="46" x2="776" y2="46" stroke="#D9D9D9" stroke-opacity=".25"/>')
+
+
+def cut():
+    return 0 if SHOW_LABELS else HEADER_CUT
 
 
 def fill(tpl, **kw):
@@ -520,7 +538,8 @@ def build_galaxy(d, repos, stars, langs, cfg):
         f'  <g>\n' + "\n".join(dots) + "\n  </g>\n"
         f'  <g class="mono">\n' + "\n".join(texts) + "\n  </g>")
     summary = f"{d['repo_count']} repositories · {stars} stars"
-    return fill(GALAXY, LOGIN=esc(d["login"]), SUMMARY=esc(summary), LEGEND="\n".join(legend), REPOSTARS=repostars)
+    return fill(GALAXY, LOGIN=esc(d["login"]), SUMMARY=esc(summary), LEGEND="\n".join(legend), REPOSTARS=repostars,
+                LABEL='  <text x="36" y="50" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">01 / REPO GALAXY</text>' if SHOW_LABELS else "")
 
 
 def wrap_desc(text):
@@ -548,7 +567,7 @@ def build_projects(repos, langs):
     color_of_lang = {name: c for name, _, c in langs}
     shown = repos[:4]
     rows = max(1, math.ceil(len(shown) / 2))
-    height = 62 + 148 * rows + 4
+    height = 62 + 148 * rows + 4 - cut()
     out = []
     for i, r in enumerate(shown):
         x = 24 if i % 2 == 0 else 410
@@ -577,7 +596,8 @@ def build_projects(repos, langs):
         out.append('  <text x="36" y="86" class="mono dsc">No public repositories yet.</text>')
     count = f"{len(shown)} PLATE" + ("" if len(shown) == 1 else "S")
     alt = "Projects: " + ", ".join(r["name"] for r in shown) if shown else "No public repositories yet"
-    return fill(PROJECTS, H=height, HB=height - 1, HC=height - 19, COUNT=count, ALT=esc(alt), PLATES="\n".join(out))
+    return fill(PROJECTS, H=height, HB=height - 1, HC=height - 19, HEADER=hdr("02 / CONSTELLATIONS", count),
+                SHIFT=-cut(), ALT=esc(alt), PLATES="\n".join(out))
 
 
 def build_languages(langs):
@@ -598,7 +618,9 @@ def build_languages(langs):
         rects = [f'    <rect x="36" y="68" width="728" height="34" fill="{OTHER}" fill-opacity=".4"/>']
         cols = ['    <text x="36" y="206" class="mono" font-size="12" fill="#D9D9D9">No language data yet</text>']
     alt = "Language spectrum: " + ", ".join(f"{n} {pct_label(p)}" for n, p, _ in langs) if langs else "No language data yet"
-    return fill(LANGUAGES, ALT=esc(alt), BAND="\n".join(rects), SEPS="".join(seps), LEGEND="\n".join(cols))
+    h = 250 - cut()
+    return fill(LANGUAGES, H=h, HB=h - 1, HC=h - 19, HEADER=hdr("03 / SPECTRUM", "&gt; stack.scan"), SHIFT=-cut(),
+                ALT=esc(alt), BAND="\n".join(rects), SEPS="".join(seps), LEGEND="\n".join(cols))
 
 
 PER_ROW = 4
@@ -657,14 +679,17 @@ def build_stack(cfg):
     if not groups:
         out.append('  <text x="36" y="86" class="mono" font-size="10" fill="#D9D9D9">Add a "stack" list to profile.config.json.</text>')
         y = 100
-    height = y + 10
+    height = y + 10 - cut()
     return fill(STACK, H=height, HB=height - 1, HC=height - 19, ALT=esc("Tech stack: " + ", ".join(names)),
-                COUNT=f"{total} TOOLS", GROUPS="\n".join(out))
+                HEADER=hdr("04 / ARSENAL", f"{total} TOOLS"), SHIFT=-cut(), GROUPS="\n".join(out))
 
 
 def build_transmission(d):
     handle_fs = 15 if len(d["login"]) <= 16 else max(10, round(15 * 16 / len(d["login"])))
-    return fill(TRANSMISSION, LOGIN=esc(d["login"]), HFS=handle_fs)
+    label = ('  <text x="170" y="40" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">05 / SIGNAL</text>'
+             if SHOW_LABELS else "")
+    ty, uy = (70, 92) if SHOW_LABELS else (58, 80)
+    return fill(TRANSMISSION, LOGIN=esc(d["login"]), HFS=handle_fs, LABEL=label, TY=ty, UY=uy)
 
 
 # ------------------------------------------------------------------------------ main
@@ -678,6 +703,9 @@ def main():
             d = json.load(f)
     else:
         d = load_live(cfg["login"])
+
+    global SHOW_LABELS
+    SHOW_LABELS = bool(cfg.get("section_labels", True))
 
     exclude = {n.lower() for n in cfg.get("exclude", [])}
     repos = [r for r in d["repos"] if r["name"].lower() not in exclude]
