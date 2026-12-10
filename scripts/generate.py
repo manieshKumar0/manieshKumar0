@@ -7,6 +7,7 @@
 import json
 import math
 import os
+import re
 import sys
 import textwrap
 import urllib.request
@@ -27,13 +28,60 @@ def esc(s):
     return _esc(str(s), {'"': "&quot;"})
 
 
+# ----------------------------------------------------------------------------- logos
+
+# icons.json holds brand logo paths exported from the open-source "simple-icons" set:
+# { "python": {"title": "Python", "hex": "#3776AB", "path": "M..."}, ... }
+try:
+    with open(os.path.join(HERE, "icons.json"), encoding="utf-8") as _f:
+        ICONS = json.load(_f)
+except OSError:
+    ICONS = {}
+
+# Brands missing from simple-icons get a simple stand-in glyph (24x24 path).
+ICONS.setdefault("matplotlib", {
+    "title": "Matplotlib", "hex": "#4C8CB5",
+    "path": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM7 14h2v3H7zM11 10h2v7h-2zM15 7h2v10h-2z"})
+
+# Logos whose brand colour is invisible on a dark page get a readable colour.
+COLOR_FIX = {"numpy": "#4DABCF", "github": "#D9D9D9", "nextdotjs": "#D9D9D9", "openjdk": "#D9D9D9",
+             "express": "#D9D9D9", "vercel": "#D9D9D9", "css": "#9d6fd6"}
+
+
+def readable(hexcolor):
+    h = hexcolor.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+    if lum >= 0.38:
+        return "#" + h.upper()
+    if lum < 0.08:
+        return "#D9D9D9"
+    t = (0.38 - lum) / (1 - lum)
+    return "#%02X%02X%02X" % tuple(round(c + (255 - c) * t) for c in (r, g, b))
+
+
+def get_icon(slug):
+    """Logo from icons.json, else fetched from the simple-icons CDN, else None."""
+    if slug in ICONS:
+        return ICONS[slug]
+    try:
+        req = urllib.request.Request(f"https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/{slug}.svg",
+                                     headers={"User-Agent": "profile-card-generator"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            svg = resp.read().decode("utf-8")
+        m = re.search(r'<path d="([^"]+)"', svg)
+        return {"path": m.group(1), "hex": "#8fc9cb"} if m else None
+    except Exception:
+        return None
+
+
 def clip(s, n):
     s = str(s)
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
 
 
 def pct_label(p):
-    return "<1%" if p < 1 else f"{round(p)}%"
+    return "&lt;1%" if p < 1 else f"{round(p)}%"  # "<" must be escaped inside SVG text
 
 
 def ago(days):
@@ -146,10 +194,9 @@ HERO = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="150" viewB
   </style>
   <path d="M1,1 H781 L799,19 V149 H19 L1,131 Z" fill="none"/>
   <path d="M1,1 H781 L799,19 V149 H19 L1,131 Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
-  <text x="36" y="38" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">PROFILE · 001 · FRONTEND / FULL-STACK</text>
-  <text x="36" y="84" class="disp" font-size="__FS__" font-weight="700" letter-spacing="__LS__" fill="#FFFFFF">__NAME__</text>
-  <rect x="36" y="102" width="26" height="2" fill="#3C6E71"/>
-  <text x="72" y="107" class="disp" font-size="14" fill="#D9D9D9">__TAGLINE__</text>
+  <text x="36" y="76" class="disp" font-size="__FS__" font-weight="700" letter-spacing="__LS__" fill="#FFFFFF">__NAME__</text>
+  <rect x="36" y="96" width="26" height="2" fill="#3C6E71"/>
+  <text x="72" y="101" class="disp" font-size="14" fill="#D9D9D9">__TAGLINE__</text>
   <line x1="36" y1="130" x2="764" y2="130" stroke="#D9D9D9" stroke-opacity=".35" stroke-width="7" stroke-dasharray="1 9"/>
   <line x1="36" y1="130" x2="764" y2="130" stroke="#D9D9D9" stroke-opacity=".7" stroke-width="12" stroke-dasharray="1.5 48.5"/>
   <polyline points="615,46 662,66 702,42 738,80 684,98 662,66" fill="none" stroke="#D9D9D9" stroke-opacity=".4" stroke-dasharray="3 3"/>
@@ -325,6 +372,20 @@ __LEGEND__
 </svg>
 """
 
+STACK = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="__H__" viewBox="0 0 800 __H__" role="img" aria-label="__ALT__">
+  <style>
+    .mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace}
+    .card{fill:#FFFFFF;fill-opacity:.04;stroke:#D9D9D9;stroke-opacity:.28}
+    .tile{fill:#FFFFFF;fill-opacity:.07;stroke:#D9D9D9;stroke-opacity:.2}
+  </style>
+  <path d="M1,1 H781 L799,19 V__HB__ H19 L1,__HC__ Z" fill="none" stroke="#D9D9D9" stroke-opacity=".35"/>
+  <text x="36" y="34" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">04 / ARSENAL</text>
+  <text x="764" y="34" class="mono" font-size="9" letter-spacing="2" text-anchor="end" fill="#D9D9D9" fill-opacity=".7">__COUNT__</text>
+  <line x1="24" y1="46" x2="776" y2="46" stroke="#D9D9D9" stroke-opacity=".25"/>
+__GROUPS__
+</svg>
+"""
+
 TRANSMISSION = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="120" viewBox="0 0 800 120" role="img" aria-label="Open a channel: GitHub @__LOGIN__">
   <defs>
   </defs>
@@ -340,7 +401,7 @@ TRANSMISSION = """<svg xmlns="http://www.w3.org/2000/svg" width="800" height="12
   <circle class="wave w2" cx="96" cy="60" r="8"/>
   <circle class="wave w3" cx="96" cy="60" r="8"/>
   <circle cx="96" cy="60" r="5" fill="#FFFFFF"/>
-  <text x="170" y="40" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">04 / SIGNAL</text>
+  <text x="170" y="40" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">05 / SIGNAL</text>
   <text x="170" y="70" class="disp" font-size="24" font-weight="700" fill="#FFFFFF">Open a channel</text>
   <text x="170" y="92" class="mono" font-size="10" fill="#D9D9D9" fill-opacity=".75">github.com/__LOGIN__</text>
   <path d="M540,36 H750 L764,50 V84 H554 L540,70 Z" fill="#3C6E71" stroke="#8fc9cb" stroke-opacity=".7"/>
@@ -364,7 +425,7 @@ LIGHT = """    @media (prefers-color-scheme: light){
       .dsc,.meta,.cap,.lang{fill:#57606a}
       .no{fill:#1f6f73}
       .track,.tick{stroke:#6e7781}
-      .plate{fill:#000000;fill-opacity:.03;stroke:#6e7781}
+      .plate,.card,.tile{fill:#000000;fill-opacity:.03;stroke:#6e7781}
       .wave{stroke:#1f6f73}
     }
   """
@@ -540,6 +601,67 @@ def build_languages(langs):
     return fill(LANGUAGES, ALT=esc(alt), BAND="\n".join(rects), SEPS="".join(seps), LEGEND="\n".join(cols))
 
 
+PER_ROW = 4
+WIDE_PER_ROW = 8
+
+
+def build_stack(cfg):
+    groups = cfg.get("stack") or []
+    # lay groups out in rows: a "wide" group gets a full-width row, the rest pair up
+    rows, pending = [], []
+    for g in groups:
+        if g.get("wide"):
+            if pending:
+                rows.append(pending)
+                pending = []
+            rows.append([g])
+        else:
+            pending.append(g)
+            if len(pending) == 2:
+                rows.append(pending)
+                pending = []
+    if pending:
+        rows.append(pending)
+
+    def per_row(g):
+        return WIDE_PER_ROW if g.get("wide") else PER_ROW
+
+    out, y, total, names = [], 62, 0, []
+    for row in rows:
+        heights = [122 + 84 * (max(1, math.ceil(len(g.get("items", [])) / per_row(g))) - 1) for g in row]
+        row_h = max(heights)
+        for col, g in enumerate(row):
+            wide = bool(g.get("wide"))
+            width = 752 if wide else 366
+            x = 24 if (wide or col == 0) else 410
+            items = g.get("items", [])
+            out.append(f'  <path class="card" d="M{x},{y} H{x + width - 14} L{x + width},{y + 14} V{y + row_h} H{x} Z"/>')
+            out.append(f'  <text x="{x + 18}" y="{y + 24}" class="mono" font-size="9" letter-spacing="3" fill="#8fc9cb">{esc(str(g.get("group", "")).upper())}</text>')
+            out.append(f'  <text x="{x + width - 18}" y="{y + 24}" class="mono" font-size="8" text-anchor="end" fill="#D9D9D9" fill-opacity=".55">{len(items)} TOOL{"" if len(items) == 1 else "S"}</text>')
+            n = per_row(g)
+            for i, it in enumerate(items):
+                total += 1
+                names.append(it["name"])
+                tx = x + 18 + 84 * (i % n)
+                ty = y + 38 + 84 * (i // n)
+                out.append(f'  <path class="tile" d="M{tx},{ty} H{tx + 42} L{tx + 52},{ty + 10} V{ty + 52} H{tx + 10} L{tx},{ty + 42} Z"/>')
+                slug = it.get("icon", "")
+                icon = get_icon(slug) if slug else None
+                if icon:
+                    color = it.get("color") or COLOR_FIX.get(slug) or readable(icon["hex"])
+                    out.append(f'  <path transform="translate({tx + 13} {ty + 13}) scale(1.0833)" d="{icon["path"]}" fill="{color}"/>')
+                else:
+                    out.append(f'  <text x="{tx + 26}" y="{ty + 32}" class="mono" font-size="15" font-weight="700" text-anchor="middle" fill="#8fc9cb">{esc(it["name"][:2].upper())}</text>')
+                out.append(f'  <text x="{tx + 26}" y="{ty + 68}" class="mono" font-size="8.5" text-anchor="middle" fill="#FFFFFF">{esc(clip(it["name"], 12))}</text>')
+        y += row_h + 12
+    if not groups:
+        out.append('  <text x="36" y="86" class="mono" font-size="10" fill="#D9D9D9">Add a "stack" list to profile.config.json.</text>')
+        y = 100
+    height = y + 10
+    return fill(STACK, H=height, HB=height - 1, HC=height - 19, ALT=esc("Tech stack: " + ", ".join(names)),
+                COUNT=f"{total} TOOLS", GROUPS="\n".join(out))
+
+
 def build_transmission(d):
     handle_fs = 15 if len(d["login"]) <= 16 else max(10, round(15 * 16 / len(d["login"])))
     return fill(TRANSMISSION, LOGIN=esc(d["login"]), HFS=handle_fs)
@@ -569,6 +691,7 @@ def main():
         "stats.svg": build_stats(d, stars),
         "projects.svg": build_projects(repos, langs),
         "languages.svg": build_languages(langs),
+        "stack.svg": build_stack(cfg),
         "transmission.svg": build_transmission(d),
     }
     os.makedirs(ASSETS, exist_ok=True)
