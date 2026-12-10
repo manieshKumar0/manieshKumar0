@@ -1,0 +1,55 @@
+{
+  "login": "manieshKumar0",
+  "tagline": "AI Engineer",
+  "section_labels": false,
+  "exclude": [],
+  "stack": [
+    {
+      "group": "AI & Data",
+      "wide": true,
+      "items": [
+        {"name": "NumPy", "icon": "numpy"},
+        {"name": "Pandas", "icon": "pandas"},
+        {"name": "Matplotlib", "icon": "matplotlib"},
+        {"name": "scikit-learn", "icon": "scikitlearn"},
+        {"name": "TensorFlow", "icon": "tensorflow"},
+        {"name": "PyTorch", "icon": "pytorch"},
+        {"name": "OpenCV", "icon": "opencv"},
+        {"name": "Jupyter", "icon": "jupyter"}
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        {"name": "Python", "icon": "python"},
+        {"name": "C/C++", "icon": "cplusplus"},
+        {"name": "JavaScript", "icon": "javascript"}
+      ]
+    },
+    {
+      "group": "Web (MERN)",
+      "items": [
+        {"name": "MongoDB", "icon": "mongodb"},
+        {"name": "Express", "icon": "express"},
+        {"name": "React", "icon": "react"},
+        {"name": "Node.js", "icon": "nodedotjs"}
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        {"name": "MongoDB", "icon": "mongodb"},
+        {"name": "MySQL", "icon": "mysql"}
+      ]
+    },
+    {
+      "group": "Tools & OS",
+      "items": [
+        {"name": "Git", "icon": "git"},
+        {"name": "GitHub", "icon": "github"},
+        {"name": "Docker", "icon": "docker"},
+        {"name": "Linux", "icon": "linux"}
+      ]
+    }
+  ]
+}
