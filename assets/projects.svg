@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="332" viewBox="0 0 800 332" role="img" aria-label="Projects: SERVY, manieshKumar0, DocLens, PORTFOLIO">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="332" viewBox="0 0 800 332" role="img" aria-label="Projects: manieshKumar0, SERVY, DocLens, PORTFOLIO">
   <defs>
   </defs>
   <style>
@@ -36,26 +36,26 @@
 
   <g transform="translate(0 -30)">
   <path class="plate" d="M24,62 H376 L390,76 V198 H24 Z"/>
-  <rect x="24" y="62" width="3" height="136" fill="#4f9a9e"/>
+  <rect x="24" y="62" width="3" height="136" fill="#6f9bb9"/>
   <text x="42" y="86" class="mono no">PLATE 01</text>
-  <text x="42" y="114" class="disp ttl">SERVY<tspan class="cur" fill="#8fc9cb"> _</tspan></text>
-  <text x="42" y="134" class="mono dsc">Encrypted Android Wi-Fi &amp; 5 GHz</text>
-  <text x="42" y="147" class="mono dsc">hotspot file server with QR quick-</text>
-  <rect x="42" y="158" width="7" height="7" fill="#4f9a9e"/><text x="56" y="165" class="mono lang">KOTLIN</text>
+  <text x="42" y="114" class="disp ttl">manieshKumar0<tspan class="cur" fill="#8fc9cb"> _</tspan></text>
+  <text x="42" y="134" class="mono dsc">No description provided.</text>
+  <rect x="42" y="152" width="7" height="7" fill="#6f9bb9"/><text x="56" y="159" class="mono lang">PYTHON</text>
   <text x="42" y="183" class="mono meta">★ 0  ·  updated today</text>
   <g transform="translate(342 138)">
-    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#4f9a9e" stroke-dasharray="150.8 150.8" transform="rotate(-90)"/>
+    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#6f9bb9" stroke-dasharray="150.8 150.8" transform="rotate(-90)"/>
     <text y="3.5" class="mono pct">100%</text><text y="48" class="mono cap">LANG SHARE</text>
   </g>
   <path class="plate" d="M410,62 H762 L776,76 V198 H410 Z"/>
-  <rect x="410" y="62" width="3" height="136" fill="#6f9bb9"/>
+  <rect x="410" y="62" width="3" height="136" fill="#4f9a9e"/>
   <text x="428" y="86" class="mono no">PLATE 02</text>
-  <text x="428" y="114" class="disp ttl">manieshKumar0<tspan class="cur" fill="#8fc9cb"> _</tspan></text>
-  <text x="428" y="134" class="mono dsc">No description provided.</text>
-  <rect x="428" y="152" width="7" height="7" fill="#6f9bb9"/><text x="442" y="159" class="mono lang">PYTHON</text>
-  <text x="428" y="183" class="mono meta">★ 0  ·  updated today</text>
+  <text x="428" y="114" class="disp ttl">SERVY<tspan class="cur" fill="#8fc9cb"> _</tspan></text>
+  <text x="428" y="134" class="mono dsc">Encrypted Android Wi-Fi &amp; 5 GHz</text>
+  <text x="428" y="147" class="mono dsc">hotspot file server with QR quick-</text>
+  <rect x="428" y="158" width="7" height="7" fill="#4f9a9e"/><text x="442" y="165" class="mono lang">KOTLIN</text>
+  <text x="428" y="183" class="mono meta">★ 0  ·  updated 1d ago</text>
   <g transform="translate(728 138)">
-    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#6f9bb9" stroke-dasharray="150.8 150.8" transform="rotate(-90)"/>
+    <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#4f9a9e" stroke-dasharray="150.8 150.8" transform="rotate(-90)"/>
     <text y="3.5" class="mono pct">100%</text><text y="48" class="mono cap">LANG SHARE</text>
   </g>
   <path class="plate" d="M24,210 H376 L390,224 V346 H24 Z"/>
@@ -65,7 +65,7 @@
   <text x="42" y="282" class="mono dsc">Offline Android document scanner, OCR</text>
   <text x="42" y="295" class="mono dsc">text extractor, document signer, and</text>
   <rect x="42" y="306" width="7" height="7" fill="#4f9a9e"/><text x="56" y="313" class="mono lang">KOTLIN</text>
-  <text x="42" y="331" class="mono meta">★ 0  ·  updated 9d ago</text>
+  <text x="42" y="331" class="mono meta">★ 0  ·  updated 10d ago</text>
   <g transform="translate(342 286)">
     <circle r="33" class="tick"/><circle r="24" class="track"/><circle r="24" class="arc" stroke="#4f9a9e" stroke-dasharray="149.1 150.8" transform="rotate(-90)"/>
     <text y="3.5" class="mono pct">99%</text><text y="48" class="mono cap">LANG SHARE</text>
