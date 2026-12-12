@@ -22,7 +22,7 @@
       "group": "Languages",
       "items": [
         {"name": "Python", "icon": "python"},
-        {"name": "C/C++", "icon": "cplusplus"},
+        {"name": "C++", "icon": "cplusplus"},
         {"name": "JavaScript", "icon": "javascript"}
       ]
     },
