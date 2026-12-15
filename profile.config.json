@@ -48,7 +48,8 @@
         {"name": "Git", "icon": "git"},
         {"name": "GitHub", "icon": "github"},
         {"name": "Docker", "icon": "docker"},
-        {"name": "Linux", "icon": "linux"}
+        {"name": "Linux", "icon": "linux"},
+        {"name": "SQL", "icon": "sql"}
       ]
     }
   ]
