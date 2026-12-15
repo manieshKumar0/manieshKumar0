@@ -36,20 +36,12 @@
       ]
     },
     {
-      "group": "Databases",
-      "items": [
-        {"name": "MongoDB", "icon": "mongodb"},
-        {"name": "MySQL", "icon": "mysql"}
-      ]
-    },
-    {
       "group": "Tools & OS",
       "items": [
         {"name": "Git", "icon": "git"},
         {"name": "GitHub", "icon": "github"},
         {"name": "Docker", "icon": "docker"},
-        {"name": "Linux", "icon": "linux"},
-        {"name": "SQL", "icon": "sql"}
+        {"name": "Linux", "icon": "linux"}
       ]
     }
   ]
